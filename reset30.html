@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESET · Plataforma — Nutrición M. Belén Soto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --v:  #3a5c3a; --vm: #5a7d4a; --vc: #a8c299; --vp: #deebd5; --vpp: #f0f7eb;
+  --t:  #8b6a3e; --tc: #c4a882; --tp: #f0e6d6;
+  --cr: #faf7f2; --cro: #f0ebe1; --croo: #e8e0d4;
+  --tx: #2a2a2a; --txm: #5a5a5a; --txc: #8a8a8a;
+  --w:  #ffffff;
+  --r:  14px; --rs: 8px;
+  --sh: 0 2px 16px rgba(58,92,58,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);line-height:1.6;min-height:100vh}
+.hidden{display:none!important}
+button{cursor:pointer;font-family:'DM Sans',sans-serif}
+input,select,textarea{font-family:'DM Sans',sans-serif}
+
+/* ── PANTALLA LOGIN ─────────────────────────────────── */
+#screen-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--cr);padding:1rem;position:relative;overflow:hidden}
+#screen-login::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 20%,var(--vp) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 80%,var(--tp) 0%,transparent 55%);pointer-events:none}
+.login-box{background:var(--w);border-radius:24px;padding:2.5rem;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(58,92,58,0.1);position:relative;z-index:1}
+.login-brand{text-align:center;margin-bottom:2rem}
+.login-brand-name{font-family:'Playfair Display',serif;font-size:28px;color:var(--v);font-weight:700;line-height:1}
+.login-brand-sub{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--txc);margin-top:4px}
+.login-tabs{display:flex;background:var(--cr);border-radius:var(--rs);padding:4px;margin-bottom:1.75rem;gap:4px}
+.login-tab{flex:1;padding:9px;border:none;border-radius:6px;background:transparent;font-size:13px;font-weight:500;color:var(--txm);transition:all .2s}
+.login-tab.active{background:var(--w);color:var(--v);box-shadow:var(--sh)}
+.form-field{margin-bottom:1rem}
+.form-label{display:block;font-size:12px;font-weight:500;color:var(--txm);margin-bottom:5px;letter-spacing:0.03em}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--croo);border-radius:var(--rs);font-size:14px;color:var(--tx);background:var(--w);outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--vc)}
+.btn-full{width:100%;padding:13px;border:none;border-radius:50px;font-size:14px;font-weight:500;transition:all .2s}
+.btn-verde{background:var(--v);color:var(--w)}
+.btn-verde:hover{background:var(--vm);transform:translateY(-1px)}
+.btn-tierra{background:var(--t);color:var(--w)}
+.btn-tierra:hover{background:#7a5c32}
+.login-demo{margin-top:1.25rem;padding:1rem;background:var(--vpp);border-radius:var(--rs);font-size:12px;color:var(--txm);line-height:1.6}
+.login-demo strong{color:var(--v)}
+.login-sep{text-align:center;font-size:12px;color:var(--txc);margin:1rem 0;position:relative}
+.login-sep::before,.login-sep::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:var(--croo)}
+.login-sep::before{left:0}.login-sep::after{right:0}
+
+/* ── LAYOUT PLATAFORMA ──────────────────────────────── */
+#screen-app{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:240px;flex-shrink:0;background:var(--v);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;transition:transform .3s}
+.sb-brand{padding:1.5rem 1.25rem 1rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.sb-brand-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--w);font-weight:700;line-height:1.2}
+.sb-brand-sub{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:3px}
+.sb-user{padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px}
+.sb-avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--w);flex-shrink:0}
+.sb-uname{font-size:13px;font-weight:500;color:var(--w);line-height:1.2}
+.sb-urole{font-size:11px;color:rgba(255,255,255,0.5)}
+.sb-nav{flex:1;padding:1rem 0;overflow-y:auto}
+.sb-section{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);padding:0.75rem 1.25rem 0.35rem;font-weight:500}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 1.25rem;font-size:13px;color:rgba(255,255,255,0.65);border:none;background:transparent;width:100%;text-align:left;transition:all .2s;border-left:3px solid transparent;cursor:pointer}
+.sb-item:hover{color:var(--w);background:rgba(255,255,255,0.06)}
+.sb-item.active{color:var(--w);background:rgba(255,255,255,0.1);border-left-color:var(--tc)}
+.sb-item svg{width:16px;height:16px;flex-shrink:0;opacity:0.7}
+.sb-item.active svg,.sb-item:hover svg{opacity:1}
+.sb-bottom{padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,0.08)}
+.sb-logout{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.45);border:none;background:transparent;width:100%;cursor:pointer;transition:color .2s;padding:6px 0}
+.sb-logout:hover{color:rgba(255,255,255,0.8)}
+
+/* Main */
+.main{margin-left:240px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--w);border-bottom:1px solid var(--croo);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar-title{font-size:16px;font-weight:500;color:var(--tx)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-badge{background:var(--vp);color:var(--v);font-size:11px;font-weight:500;padding:4px 12px;border-radius:50px;letter-spacing:0.04em}
+.page{padding:2rem;flex:1;display:none}
+.page.active{display:block}
+
+/* Cards base */
+.card{background:var(--w);border-radius:var(--r);border:1px solid var(--croo);box-shadow:var(--sh);padding:1.5rem}
+.card-sm{padding:1.1rem 1.25rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.section-h{font-family:'Playfair Display',serif;font-size:22px;color:var(--v);margin-bottom:0.25rem}
+.section-sub{font-size:14px;color:var(--txm);margin-bottom:1.5rem;line-height:1.6}
+
+/* ── PÁGINA: DASHBOARD ──────────────────────────────── */
+.dash-greeting{margin-bottom:1.75rem}
+.dash-greeting h2{font-family:'Playfair Display',serif;font-size:26px;color:var(--v)}
+.dash-greeting p{font-size:14px;color:var(--txm);margin-top:4px}
+.metric-card{background:var(--w);border-radius:var(--r);border:1px solid var(--croo);padding:1.1rem 1.25rem;box-shadow:var(--sh)}
+.metric-label{font-size:11px;color:var(--txc);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;font-weight:500}
+.metric-val{font-family:'Playfair Display',serif;font-size:32px;color:var(--v);font-weight:700;line-height:1}
+.metric-sub{font-size:12px;color:var(--txc);margin-top:4px}
+.progress-bar{height:6px;background:var(--croo);border-radius:3px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;background:var(--v);border-radius:3px;transition:width .5s ease}
+
+/* Tracker */
+.tracker-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:1rem}
+.t-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;border:1.5px solid var(--croo);background:var(--cr);color:var(--txc);cursor:pointer;transition:all .2s;user-select:none}
+.t-dot:hover{border-color:var(--vc);color:var(--vm)}
+.t-dot.done{background:var(--v);border-color:var(--v);color:var(--w)}
+.t-dot.today{border-color:var(--t);color:var(--t);font-weight:700}
+.t-dot.done.today{background:var(--t);border-color:var(--t);color:var(--w)}
+
+/* Semana card */
+.week-pill{display:inline-block;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;padding:3px 10px;border-radius:50px;margin-bottom:8px}
+.week-1{background:var(--vp);color:var(--v)}
+.week-2{background:#e2eed8;color:#3a5c2a}
+.week-3{background:var(--tp);color:var(--t)}
+.week-4{background:var(--cro);color:var(--txm)}
+
+/* ── PÁGINA: GUÍA DÍA A DÍA ─────────────────────────── */
+.day-selector{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.day-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--croo);background:var(--cr);font-size:12px;font-weight:500;color:var(--txm);transition:all .2s}
+.day-btn:hover{border-color:var(--vc)}
+.day-btn.active{background:var(--v);border-color:var(--v);color:var(--w)}
+.day-btn.done{background:var(--vp);border-color:var(--vc);color:var(--vm)}
+.day-content{display:none}
+.day-content.active{display:block}
+.day-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem}
+.day-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--v)}
+.day-meta{font-size:13px;color:var(--txm);margin-top:4px}
+.day-mantra{font-style:italic;color:var(--t)}
+.mark-btn{padding:10px 20px;border:none;border-radius:50px;background:var(--v);color:var(--w);font-size:13px;font-weight:500;transition:all .2s;flex-shrink:0}
+.mark-btn:hover{background:var(--vm)}
+.mark-btn.done{background:var(--vp);color:var(--vm);border:1.5px solid var(--vc)}
+
+.content-block{background:var(--w);border-radius:var(--r);border:1px solid var(--croo);padding:1.5rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.content-block-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--txc);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.content-block-title span{font-size:16px}
+.habit-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--croo)}
+.habit-item:first-child{border-top:none;padding-top:0}
+.habit-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--croo);flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;background:var(--w)}
+.habit-check.checked{background:var(--v);border-color:var(--v)}
+.habit-check.checked::after{content:'✓';font-size:11px;color:var(--w)}
+.habit-text{font-size:14px;color:var(--tx);line-height:1.6}
+.habit-note{font-size:12px;color:var(--txc);margin-top:2px}
+.reflex-area{width:100%;min-height:80px;border:1.5px solid var(--croo);border-radius:var(--rs);padding:10px 12px;font-size:14px;color:var(--tx);background:var(--cr);resize:vertical;outline:none;transition:border-color .2s}
+.reflex-area:focus{border-color:var(--vc)}
+
+/* ── PÁGINA: ALIMENTOS ──────────────────────────────── */
+.alimentos-tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.al-tab{padding:8px 18px;border-radius:50px;border:1.5px solid var(--croo);background:transparent;font-size:13px;font-weight:500;color:var(--txm);transition:all .2s}
+.al-tab.active-si{background:var(--vp);border-color:var(--vc);color:var(--vm)}
+.al-tab.active-no{background:#fdecea;border-color:#f5a8a8;color:#a33}
+.al-tab.active-reduce{background:var(--tp);border-color:var(--tc);color:var(--t)}
+.al-panel{display:none}
+.al-panel.active{display:block}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.food-card{background:var(--w);border-radius:var(--rs);border:1px solid var(--croo);padding:14px 16px;display:flex;align-items:flex-start;gap:12px;transition:all .2s}
+.food-card:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.food-icon{font-size:24px;flex-shrink:0;margin-top:1px}
+.food-name{font-size:14px;font-weight:500;color:var(--tx);margin-bottom:2px}
+.food-why{font-size:12px;color:var(--txc);line-height:1.5}
+.food-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:50px;margin-top:4px;font-weight:500}
+.badge-si{background:var(--vp);color:var(--vm)}
+.badge-reduce{background:var(--tp);color:var(--t)}
+.badge-no{background:#fdecea;color:#a33}
+
+/* ── PÁGINA: MENÚS ──────────────────────────────────── */
+.menu-semana-tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.msem-tab{padding:8px 16px;border-radius:50px;border:1.5px solid var(--croo);background:transparent;font-size:13px;font-weight:500;color:var(--txm);transition:all .2s}
+.msem-tab.active{background:var(--v);border-color:var(--v);color:var(--w)}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+.menu-day-card{background:var(--w);border-radius:var(--r);border:1px solid var(--croo);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.menu-day-title{font-size:15px;font-weight:500;color:var(--v);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.menu-day-title span{font-size:11px;background:var(--vp);color:var(--vm);padding:3px 10px;border-radius:50px;font-weight:500}
+.menu-comidas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.comida-item{background:var(--cr);border-radius:var(--rs);padding:10px 12px}
+.comida-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--txc);font-weight:500;margin-bottom:4px}
+.comida-text{font-size:13px;color:var(--tx);line-height:1.5}
+
+/* ── PÁGINA: RECETAS ────────────────────────────────── */
+.receta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.receta-card{background:var(--w);border-radius:var(--r);border:1px solid var(--croo);overflow:hidden;box-shadow:var(--sh);transition:all .25s;cursor:pointer}
+.receta-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(58,92,58,0.1)}
+.receta-thumb{height:140px;background:linear-gradient(135deg,var(--vp),var(--tp));display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.receta-semana-tag{position:absolute;top:10px;right:10px;background:var(--v);color:var(--w);font-size:10px;padding:3px 10px;border-radius:50px;font-weight:500}
+.receta-body{padding:1rem 1.1rem}
+.receta-name{font-size:15px;font-weight:500;color:var(--tx);margin-bottom:4px}
+.receta-meta{display:flex;gap:12px;font-size:12px;color:var(--txc);margin-bottom:8px}
+.receta-tags{display:flex;gap:6px;flex-wrap:wrap}
+.receta-tag{font-size:11px;background:var(--vp);color:var(--vm);padding:2px 8px;border-radius:50px;font-weight:500}
+
+/* MODAL receta */
+.modal-overlay{position:fixed;inset:0;background:rgba(42,42,42,0.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--w);border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;transform:translateY(16px);transition:transform .25s}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-thumb{height:180px;background:linear-gradient(135deg,var(--vp),var(--tp));display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;border-radius:20px 20px 0 0}
+.modal-close-btn{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.9);border:none;width:32px;height:32px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--txm);cursor:pointer;line-height:1}
+.modal-body{padding:1.5rem}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--v);margin-bottom:0.5rem}
+.modal-meta{display:flex;gap:16px;font-size:13px;color:var(--txc);margin-bottom:1.25rem;flex-wrap:wrap}
+.ing-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:1.25rem}
+.ing-list li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tx)}
+.ing-list li::before{content:'·';color:var(--vc);font-size:20px;line-height:0;margin-top:2px}
+.steps-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.step-item{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--txm);line-height:1.6}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--v);color:var(--w);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+/* ── PÁGINA: ADMIN ──────────────────────────────────── */
+.admin-tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.adm-tab{padding:8px 16px;border-radius:50px;border:1.5px solid var(--croo);background:transparent;font-size:13px;font-weight:500;color:var(--txm);transition:all .2s}
+.adm-tab.active{background:var(--v);border-color:var(--v);color:var(--w)}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.adm-form{background:var(--w);border-radius:var(--r);border:1px solid var(--croo);padding:1.5rem;box-shadow:var(--sh);margin-bottom:1rem}
+.adm-form h3{font-size:15px;font-weight:500;color:var(--v);margin-bottom:1.25rem}
+.adm-field{margin-bottom:1rem}
+.adm-label{display:block;font-size:12px;font-weight:500;color:var(--txm);margin-bottom:5px}
+.adm-input,.adm-select,.adm-textarea{width:100%;padding:10px 12px;border:1.5px solid var(--croo);border-radius:var(--rs);font-size:13px;color:var(--tx);background:var(--w);outline:none;transition:border-color .2s}
+.adm-input:focus,.adm-select:focus,.adm-textarea:focus{border-color:var(--vc)}
+.adm-textarea{min-height:90px;resize:vertical}
+.adm-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.adm-btn{padding:10px 22px;border:none;border-radius:50px;font-size:13px;font-weight:500;transition:all .2s;background:var(--v);color:var(--w)}
+.adm-btn:hover{background:var(--vm)}
+.usuarios-table{width:100%;border-collapse:collapse;font-size:13px}
+.usuarios-table th{text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--croo);font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--txc);font-weight:500}
+.usuarios-table td{padding:10px 12px;border-bottom:1px solid var(--croo);color:var(--txm);vertical-align:middle}
+.usuarios-table tr:last-child td{border-bottom:none}
+.u-badge{display:inline-block;font-size:10px;padding:3px 8px;border-radius:50px;font-weight:500}
+.u-active{background:var(--vp);color:var(--vm)}
+.u-pending{background:var(--tp);color:var(--t)}
+
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--v);color:var(--w);padding:12px 20px;border-radius:50px;font-size:13px;font-weight:500;z-index:300;transform:translateY(80px);opacity:0;transition:all .3s;box-shadow:0 8px 24px rgba(58,92,58,0.2)}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);width:220px}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .topbar{padding:0 1rem}
+  .page{padding:1rem}
+  .menu-comidas{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PANTALLA LOGIN ══════════════ -->
+<div id="screen-login">
+  <div class="login-box">
+    <div class="login-brand">
+      <div class="login-brand-name">RESET · 30 días</div>
+      <div class="login-brand-sub">Nutrición M. Belén Soto</div>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchLoginTab('login',this)">Ingresar</button>
+      <button class="login-tab" onclick="switchLoginTab('register',this)">Registrarse</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login-form">
+      <div class="form-field">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="login-email" placeholder="tu@email.com">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Contraseña</label>
+        <input class="form-input" type="password" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="btn-full btn-verde" onclick="doLogin()" style="margin-top:.5rem">Ingresar →</button>
+      <div class="login-sep">o</div>
+      <button class="btn-full btn-tierra" onclick="doAdminLogin()">Ingresar como administradora</button>
+      <div class="login-demo">
+        <strong>Demo participante:</strong> hola@belen.com / reset123<br>
+        <strong>Demo admin:</strong> belen@nutricion.com / admin123
+      </div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="register-form" class="hidden">
+      <div class="form-field">
+        <label class="form-label">Nombre completo</label>
+        <input class="form-input" type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Contraseña</label>
+        <input class="form-input" type="password" placeholder="Mínimo 8 caracteres">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Código de acceso</label>
+        <input class="form-input" type="text" placeholder="Código que te envió Belén">
+      </div>
+      <button class="btn-full btn-verde" onclick="doRegister()" style="margin-top:.5rem">Crear mi cuenta →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PLATAFORMA APP ══════════════ -->
+<div id="screen-app" class="hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-brand-name">RESET · 30 días</div>
+      <div class="sb-brand-sub">Nutrición M. Belén Soto</div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sb-avatar">AS</div>
+      <div>
+        <div class="sb-uname" id="sb-uname">Ana Sofía</div>
+        <div class="sb-urole" id="sb-urole">Participante</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Mi reto</div>
+      <button class="sb-item active" onclick="goPage('dashboard',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="sb-item" onclick="goPage('guia',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        Guía día a día
+      </button>
+      <button class="sb-item" onclick="goPage('menus',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1018 0A9 9 0 003 12z"/><path d="M12 8v4l2 2"/></svg>
+        Menús semanales
+      </button>
+      <div class="sb-section">Contenido</div>
+      <button class="sb-item" onclick="goPage('alimentos',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a9 9 0 00-6.36 15.36L12 22l6.36-4.64A9 9 0 0012 2z"/></svg>
+        Alimentos
+      </button>
+      <button class="sb-item" onclick="goPage('recetas',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Recetas
+      </button>
+      <div class="sb-section admin-only hidden">Administración</div>
+      <button class="sb-item admin-only hidden" onclick="goPage('admin',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Panel admin
+      </button>
+    </nav>
+    <div class="sb-bottom">
+      <button class="sb-logout" onclick="doLogout()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="topbar-badge" id="topbar-badge">Semana 1 · Observar</span>
+      </div>
+    </header>
+
+    <!-- ──── DASHBOARD ──── -->
+    <div class="page active" id="page-dashboard">
+      <div class="dash-greeting">
+        <h2 id="dash-greeting-name">¡Hola, Ana! 🌿</h2>
+        <p>Estás en el día <strong id="dash-dia">1</strong> de 30. Cada día cuenta.</p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1.25rem">
+        <div class="metric-card">
+          <div class="metric-label">Días completados</div>
+          <div class="metric-val" id="m-completados">0</div>
+          <div class="metric-sub">de 30 días</div>
+          <div class="progress-bar"><div class="progress-fill" id="m-progress" style="width:0%"></div></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Semana actual</div>
+          <div class="metric-val">1</div>
+          <div class="metric-sub">Observar sin juzgar</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Hábito del día</div>
+          <div style="font-size:13px;color:var(--tx);font-weight:500;margin-top:8px;line-height:1.4">3 respiraciones antes de comer</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Próximo hito</div>
+          <div style="font-size:13px;color:var(--tx);font-weight:500;margin-top:8px;line-height:1.4">Día 7 · Fin semana 1 🎉</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.25rem">
+        <div class="card">
+          <div class="metric-label" style="margin-bottom:1rem">Mi tracker de 30 días</div>
+          <div class="tracker-grid" id="tracker-main"></div>
+          <div style="margin-top:1rem;font-size:13px;color:var(--txc)" id="tracker-status">Tocá un día para marcarlo ✓</div>
+        </div>
+        <div class="card">
+          <div class="metric-label" style="margin-bottom:1rem">El camino del reto</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="padding:12px 14px;border-radius:var(--rs);background:var(--vpp);border-left:3px solid var(--v)">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span class="week-pill week-1">Semana 1</span></div>
+              <div style="font-size:13px;font-weight:500;color:var(--v)">Observar sin juzgar</div>
+              <div style="font-size:12px;color:var(--txm)">Días 1–7 · Diario de sensaciones</div>
+            </div>
+            <div style="padding:12px 14px;border-radius:var(--rs);background:var(--cr)">
+              <span class="week-pill week-2">Semana 2</span>
+              <div style="font-size:13px;font-weight:500;color:var(--txm)">Agregar, no quitar</div>
+              <div style="font-size:12px;color:var(--txc)">Días 8–14 · Plato arco iris</div>
+            </div>
+            <div style="padding:12px 14px;border-radius:var(--rs);background:var(--cr)">
+              <span class="week-pill week-3">Semana 3</span>
+              <div style="font-size:13px;font-weight:500;color:var(--txm)">Escuchar tu cuerpo</div>
+              <div style="font-size:12px;color:var(--txc)">Días 15–21 · Escala de hambre</div>
+            </div>
+            <div style="padding:12px 14px;border-radius:var(--rs);background:var(--cr)">
+              <span class="week-pill week-4">Semana 4</span>
+              <div style="font-size:13px;font-weight:500;color:var(--txm)">Sostener y celebrar</div>
+              <div style="font-size:12px;color:var(--txc)">Días 22–30 · Tu manifiesto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="metric-label" style="margin-bottom:.75rem">Mantra de esta semana</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--v);font-style:italic;line-height:1.5">"No se trata de comer perfecto. Se trata de comer con más conciencia cada día."</div>
+        <div style="font-size:12px;color:var(--txc);margin-top:8px">— Semana 1 · Observar sin juzgar</div>
+      </div>
+    </div>
+
+    <!-- ──── GUÍA DÍA A DÍA ──── -->
+    <div class="page" id="page-guia">
+      <h2 class="section-h">Guía día a día</h2>
+      <p class="section-sub">Cada día tiene su enfoque, sus hábitos y su espacio de reflexión. Avanzás a tu ritmo.</p>
+      <div class="day-selector" id="day-selector"></div>
+      <div id="day-panels"></div>
+    </div>
+
+    <!-- ──── MENÚS ──── -->
+    <div class="page" id="page-menus">
+      <h2 class="section-h">Menús semanales</h2>
+      <p class="section-sub">Propuestas de menú antiinflamatorio para cada semana. Son orientativos: adaptálos a tu gusto.</p>
+      <div class="menu-semana-tabs">
+        <button class="msem-tab active" onclick="switchMenuSem(1,this)">Semana 1</button>
+        <button class="msem-tab" onclick="switchMenuSem(2,this)">Semana 2</button>
+        <button class="msem-tab" onclick="switchMenuSem(3,this)">Semana 3</button>
+        <button class="msem-tab" onclick="switchMenuSem(4,this)">Semana 4</button>
+      </div>
+      <div id="menu-panels"></div>
+    </div>
+
+    <!-- ──── ALIMENTOS ──── -->
+    <div class="page" id="page-alimentos">
+      <h2 class="section-h">Guía de alimentos</h2>
+      <p class="section-sub">No hay listas rígidas. Hay frecuencias. Esta guía te ayuda a tomar mejores decisiones sin prohibir nada.</p>
+      <div class="alimentos-tabs">
+        <button class="al-tab active-si" onclick="switchAlTab('si',this)">✅ Priorizar</button>
+        <button class="al-tab" onclick="switchAlTab('reduce',this)">⚠️ Reducir</button>
+        <button class="al-tab" onclick="switchAlTab('no',this)">🔴 Evitar / Pausar</button>
+      </div>
+      <div id="al-si" class="al-panel active"></div>
+      <div id="al-reduce" class="al-panel"></div>
+      <div id="al-no" class="al-panel"></div>
+    </div>
+
+    <!-- ──── RECETAS ──── -->
+    <div class="page" id="page-recetas">
+      <h2 class="section-h">Recetario RESET</h2>
+      <p class="section-sub">Recetas antiinflamatorias, fáciles y ricas. Belén va sumando nuevas recetas cada semana.</p>
+      <div class="receta-grid" id="receta-grid"></div>
+    </div>
+
+    <!-- ──── ADMIN ──── -->
+    <div class="page" id="page-admin">
+      <h2 class="section-h">Panel de administración</h2>
+      <p class="section-sub">Desde acá gestionás el contenido y las participantes del programa RESET.</p>
+      <div class="admin-tabs">
+        <button class="adm-tab active" onclick="switchAdmTab('participantes',this)">Participantes</button>
+        <button class="adm-tab" onclick="switchAdmTab('receta',this)">Subir receta</button>
+        <button class="adm-tab" onclick="switchAdmTab('video',this)">Subir video</button>
+        <button class="adm-tab" onclick="switchAdmTab('acceso',this)">Gestionar acceso</button>
+      </div>
+
+      <div class="admin-panel active" id="adm-participantes">
+        <div class="card" style="overflow-x:auto">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <div style="font-size:14px;font-weight:500;color:var(--tx)">Participantes activas <span style="background:var(--vp);color:var(--vm);font-size:11px;padding:2px 8px;border-radius:50px;margin-left:6px">12</span></div>
+            <button class="adm-btn" style="font-size:12px;padding:7px 14px" onclick="showToast('Código de invitación copiado')">+ Generar código</button>
+          </div>
+          <table class="usuarios-table">
+            <thead><tr><th>Nombre</th><th>Email</th><th>Fecha ingreso</th><th>Progreso</th><th>Estado</th></tr></thead>
+            <tbody id="users-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="adm-receta">
+        <div class="adm-form">
+          <h3>Subir nueva receta</h3>
+          <div class="adm-grid-2">
+            <div class="adm-field"><label class="adm-label">Nombre de la receta</label><input class="adm-input" placeholder="Ej: Bowl de quinoa antiinflamatorio"></div>
+            <div class="adm-field"><label class="adm-label">Semana del reto</label><select class="adm-select"><option>Semana 1</option><option>Semana 2</option><option>Semana 3</option><option>Semana 4</option><option>Todas las semanas</option></select></div>
+          </div>
+          <div class="adm-grid-2">
+            <div class="adm-field"><label class="adm-label">Tiempo de preparación</label><input class="adm-input" placeholder="Ej: 20 minutos"></div>
+            <div class="adm-field"><label class="adm-label">Porciones</label><input class="adm-input" placeholder="Ej: 2 porciones"></div>
+          </div>
+          <div class="adm-field"><label class="adm-label">Ingredientes (uno por línea)</label><textarea class="adm-textarea" placeholder="1 taza de quinoa&#10;1 palta&#10;Aceite de oliva..."></textarea></div>
+          <div class="adm-field"><label class="adm-label">Preparación (paso a paso)</label><textarea class="adm-textarea" style="min-height:120px" placeholder="Paso 1: ...&#10;Paso 2: ..."></textarea></div>
+          <div class="adm-field"><label class="adm-label">Categorías (separadas por coma)</label><input class="adm-input" placeholder="Ej: almuerzo, sin gluten, fácil"></div>
+          <button class="adm-btn" onclick="showToast('Receta publicada exitosamente ✓')">Publicar receta</button>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="adm-video">
+        <div class="adm-form">
+          <h3>Subir nuevo video / audio</h3>
+          <div class="adm-field"><label class="adm-label">Título del video</label><input class="adm-input" placeholder="Ej: Cómo leer el hambre emocional"></div>
+          <div class="adm-grid-2">
+            <div class="adm-field"><label class="adm-label">Semana</label><select class="adm-select"><option>Semana 1</option><option>Semana 2</option><option>Semana 3</option><option>Semana 4</option><option>Contenido general</option></select></div>
+            <div class="adm-field"><label class="adm-label">Tipo</label><select class="adm-select"><option>Video (YouTube)</option><option>Video (Vimeo)</option><option>Audio / Podcast</option></select></div>
+          </div>
+          <div class="adm-field"><label class="adm-label">URL del video (YouTube o Vimeo)</label><input class="adm-input" placeholder="https://youtube.com/watch?v=..."></div>
+          <div class="adm-field"><label class="adm-label">Descripción breve</label><textarea class="adm-textarea" placeholder="De qué trata este video y qué van a aprender..."></textarea></div>
+          <button class="adm-btn" onclick="showToast('Video publicado exitosamente ✓')">Publicar video</button>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="adm-acceso">
+        <div class="adm-form">
+          <h3>Dar acceso manual</h3>
+          <div class="adm-grid-2">
+            <div class="adm-field"><label class="adm-label">Email de la participante</label><input class="adm-input" placeholder="participante@email.com"></div>
+            <div class="adm-field"><label class="adm-label">Tipo de acceso</label><select class="adm-select"><option>Acceso completo (de por vida)</option><option>Solo lectura (30 días)</option></select></div>
+          </div>
+          <div class="adm-field"><label class="adm-label">Nota interna (opcional)</label><input class="adm-input" placeholder="Ej: Pagó por transferencia el 15/06"></div>
+          <button class="adm-btn" onclick="showToast('Acceso otorgado y email enviado ✓')">Otorgar acceso</button>
+        </div>
+        <div class="adm-form">
+          <h3>Códigos de acceso activos</h3>
+          <table class="usuarios-table">
+            <thead><tr><th>Código</th><th>Usos</th><th>Creado</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:monospace;color:var(--v);font-weight:500">RESET-JUN2025</td><td>8 / ∞</td><td>01/06/2025</td><td><span class="u-badge u-active">Activo</span></td></tr>
+              <tr><td style="font-family:monospace;color:var(--v);font-weight:500">RESET-PROMO10</td><td>2 / 10</td><td>05/06/2025</td><td><span class="u-badge u-active">Activo</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /screen-app -->
+
+<!-- MODAL RECETA -->
+<div class="modal-overlay" id="receta-modal" onclick="closeRecetaModal(event)">
+  <div class="modal-box">
+    <div class="modal-thumb" id="modal-thumb">
+      <button class="modal-close-btn" onclick="closeRecetaModalDirect()">×</button>
+      <span id="modal-emoji">🥗</span>
+    </div>
+    <div class="modal-body">
+      <div id="modal-tag" style="font-size:11px;color:var(--txc);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px"></div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div style="font-size:13px;font-weight:500;color:var(--txm);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Ingredientes</div>
+      <ul class="ing-list" id="modal-ings"></ul>
+      <div style="font-size:13px;font-weight:500;color:var(--txm);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">Preparación</div>
+      <ol class="steps-list" id="modal-steps"></ol>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATOS ──────────────────────────────────────────────
+const USERS = {
+  'hola@belen.com': { pass:'reset123', name:'Ana Sofía', role:'user' },
+  'belen@nutricion.com': { pass:'admin123', name:'Belén Soto', role:'admin' }
+};
+
+const DIAS = [
+  { num:1, sem:1, title:'El comienzo', mantra:'"Observo, no juzgo."', enfoque:'Hoy solo observás. No cambiás nada. Solo prestás atención a cómo comés, cuándo y qué sentís.', habitos:[ {t:'Tomá un vaso de agua al despertar',n:'Antes de cualquier otra cosa'}, {t:'Antes de cada comida, hacé 3 respiraciones lentas',n:'Solo para estar presente, no para controlarte'}, {t:'Anotá qué comiste en la cena y cómo te sentiste después',n:'Liviano, pesado, satisfecha, con antojos...'} ], reflex:'¿Cómo empezó tu día en relación con la comida? ¿Había hambre real o algo más?' },
+  { num:2, sem:1, title:'Primeras observaciones', mantra:'"Lo que nombro, lo conozco."', enfoque:'Empezás a notar patrones. ¿Hay momentos del día donde comés sin hambre real? Solo observás.', habitos:[ {t:'Identificá UN momento del día donde comés sin hambre física',n:'Estrés, aburrimiento, hábito... solo nombrarlo ya es progreso'}, {t:'Agua al despertar',n:'Segundo día de este hábito base'}, {t:'Diario de sensaciones post-cena',n:'Seguís anotando cómo te sentís después de cenar'} ], reflex:'¿Encontraste algún momento de "hambre no física" hoy? ¿Qué pasaba en ese momento?' },
+  { num:3, sem:1, title:'El hambre real', mantra:'"Mi cuerpo habla. Aprendo a escucharlo."', enfoque:'Empezás a distinguir el hambre física (estómago, energía baja) del hambre emocional o de hábito.', habitos:[ {t:'Antes de comer, preguntate: ¿en qué número del 1 al 10 está mi hambre?',n:'1=nada de hambre, 10=hambre extrema'}, {t:'Agua al despertar',n:'Tercer día'}, {t:'Anotá una sensación nueva que notaste en tu cuerpo relacionada con la comida',n:'Puede ser digestión, energía, humor después de comer'} ], reflex:'¿Cómo se siente el hambre física en tu cuerpo? ¿Podés describir la diferencia con el hambre emocional?' },
+  { num:4, sem:1, title:'Sin juicios', mantra:'"No soy buena o mala por lo que como. Soy humana."', enfoque:'Hoy trabajás la voz interna. ¿Te juzgás cuando comés algo "fuera de lo sano"? La observación es sin juicio.', habitos:[ {t:'Si aparece un pensamiento de culpa, solo nombralo: "estoy pensando que estoy mal"',n:'No lo combatís, solo lo observás'}, {t:'Agua al despertar + una infusión herbácea',n:'Té verde, manzanilla, jengibre con limón'}, {t:'Diario: ¿hubo algún "debería" o "no debería" sobre la comida hoy?',n:'Sin juzgarte por eso tampoco'} ], reflex:'¿Qué voces internas aparecen cuando comés algo que considerás "malo"? ¿De dónde vienen?' },
+  { num:5, sem:1, title:'Ritmo y contexto', mantra:'"Mis circunstancias afectan mis elecciones. Y eso está bien."', enfoque:'El contexto importa: el estrés, el cansancio, el tiempo disponible. Hoy observás qué factores influyen en tus elecciones.', habitos:[ {t:'Notá si el nivel de estrés del día cambió lo que elegiste comer',n:'Sin culpa, es solo información'}, {t:'Agua al despertar',n:'Quinto día, ¿ya se siente más natural?'}, {t:'Elegí UN momento del día para comer con más calma (aunque sea 5 min)',n:'Sin pantalla, sin apuros'} ], reflex:'¿Qué factores del día de hoy influyeron en tus elecciones de comida? ¿Estrés, cansancio, tiempo?' },
+  { num:6, sem:1, title:'Patrones', mantra:'"Conocer mis patrones es el primer paso para cambiarlos."', enfoque:'Mirás la semana como un todo. ¿Qué patrones repetidos notás? ¿Hay momentos, emociones o situaciones recurrentes?', habitos:[ {t:'Repasá tus anotaciones de los 5 días anteriores',n:'¿Ves algún patrón que se repite?'}, {t:'Agua al despertar + hidratación durante el día',n:'¿Cuántos vasos tomás en total?'}, {t:'Escribí 3 patrones que notaste esta semana sin juzgarlos',n:'Solo los nombrás como datos objetivos'} ], reflex:'¿Cuáles son los 3 patrones más claros que observaste esta semana en tu relación con la comida?' },
+  { num:7, sem:1, title:'Cierre de la semana 1', mantra:'"Ya no soy la misma que empezó el lunes."', enfoque:'Primera semana completa. Celebrás lo observado. Esta semana no cambiaste nada, y eso ya es un logro enorme.', habitos:[ {t:'Escribí algo positivo que notaste de vos misma esta semana',n:'Aunque sea pequeño, existe'}, {t:'Agua al despertar — ¿ya lo sentís como parte de tu mañana?',n:''}, {t:'Diseñá tu intención para la semana 2: "Quiero agregar..."',n:'¿Qué alimento nuevo o hábito querés incorporar la próxima semana?'} ], reflex:'¿Qué fue lo más importante que aprendiste sobre vos misma esta semana? ¿Qué te sorprendió?' },
+];
+// Días 8-30 generados automáticamente
+for(let i=8;i<=30;i++){
+  const sem=i<=14?2:i<=21?3:4;
+  const semTitles=['','Observar','Agregar','Escuchar','Sostener'];
+  const mantras=['','Observo sin juzgar','Agrego antes de quitar','Mi cuerpo sabe','Esto ya soy yo'];
+  DIAS.push({num:i,sem,title:`Día ${i} — Semana ${sem}`,mantra:`"${mantras[sem]}."`,enfoque:`Seguís construyendo tu práctica de ${semTitles[sem].toLowerCase()}. Cada día es una oportunidad de reforzar lo que aprendiste.`,habitos:[{t:'Agua al despertar',n:'Hábito base del reto'},{t:`Práctica central de la semana ${sem}`,n:'Revisá la guía de tu semana actual'},{t:'Diario de cierre del día',n:'¿Cómo fue tu relación con la comida hoy?'}],reflex:`¿Qué notaste hoy en el día ${i} de tu RESET? ¿Algo que te haya llamado la atención?`});
+}
+
+const MENUS = {
+  1:[
+    {dia:'Lunes',desayuno:'Licuado verde (espinaca, banana, jengibre, leche vegetal)',almuerzo:'Bowl de arroz integral con pollo al limón y verduras salteadas',merienda:'Yogur natural con arándanos y semillas de chía',cena:'Sopa de lentejas rojas con cúrcuma y pan integral'},
+    {dia:'Martes',desayuno:'Tostadas de pan integral con palta y huevo pochado',almuerzo:'Ensalada de quinoa, pepino, tomate cherry, aceitunas y limón',merienda:'Frutos secos (almendras, nueces) + infusión de jengibre',cena:'Filet de salmón al horno con espárragos y arroz yamaní'},
+    {dia:'Miércoles',desayuno:'Porridge de avena con canela, manzana y nueces',almuerzo:'Wok de verduras con tofu y fideos de arroz',merienda:'Palta con tostaditas de arroz',cena:'Crema de zapallo con aceite de oliva y semillas de calabaza'},
+    {dia:'Jueves',desayuno:'Infusión de té verde + tostada con hummus y tomate',almuerzo:'Ensalada tibia de garbanzos, espinaca y aceite de oliva',merienda:'Banana con mantequilla de maní natural',cena:'Pollo a las hierbas con batata asada y ensalada'},
+    {dia:'Viernes',desayuno:'Smoothie de frutas del bosque, espinaca y semillas de lino',almuerzo:'Pasta integral con pesto de albahaca y tomates cherry',merienda:'Kéfir natural con frutos rojos',cena:'Merluza al vapor con verduras grilladas y limón'},
+    {dia:'Sábado',desayuno:'Huevos revueltos con vegetales de estación',almuerzo:'Bowl de legumbres (lentejas, garbanzos) con arroz y vegetales',merienda:'Chocolates 70%+ (2-3 cuadraditos) + infusión',cena:'Caldo de huesos o vegetal con vegetales de temporada'},
+    {dia:'Domingo',desayuno:'Panqueques de avena y banana con fruta fresca',almuerzo:'Asado de vegetales con chimichurri verde y pan integral',merienda:'Compota de manzana casera con canela',cena:'Ratatouille con hierbas frescas y pan de semillas'},
+  ],
+  2:[
+    {dia:'Lunes',desayuno:'Porridge de avena con cúrcuma dorada, banana y semillas',almuerzo:'Buddha bowl: quinoa, remolacha, palta, zanahoria y tahini',merienda:'Kéfir + arándanos',cena:'Curry de garbanzos con leche de coco y arroz integral'},
+    {dia:'Martes',desayuno:'Tostadas de masa madre con salmón ahumado y pepino',almuerzo:'Ensalada mediterránea con sardinas, aceitunas y feta',merienda:'Nueces y dátiles',cena:'Cazuela de lentejas con verduras de temporada'},
+    {dia:'Miércoles',desayuno:'Batido antiinflamatorio: cúrcuma, jengibre, mango, piña',almuerzo:'Wrap integral con pollo, hummus y vegetales frescos',merienda:'Manzana con mantequilla de almendras',cena:'Sopa miso con tofu y algas'},
+    {dia:'Jueves',desayuno:'Yogur griego natural con granola de avena y fresas',almuerzo:'Tazón de fideos de arroz con brócoli, edamame y sésamo',merienda:'Guacamole con vegetales crudos',cena:'Trucha al horno con hierbas y puré de coliflor'},
+    {dia:'Viernes',desayuno:'Tostadas integrales con hummus de remolacha y semillas',almuerzo:'Poke bowl: arroz, salmón, aguacate, pepino y algas',merienda:'Frutos rojos con menta fresca',cena:'Pollo al curry amarillo con vegetales y arroz yamaní'},
+    {dia:'Sábado',desayuno:'Huevos al horno con tomate y espinaca',almuerzo:'Ensalada de temporada con nueces, queso de cabra y pera',merienda:'Palitos de apio y zanahoria con hummus',cena:'Risotto de hongos con parmesano y aceite de trufa'},
+    {dia:'Domingo',desayuno:'Tostadas francesas de pan integral con fruta y miel',almuerzo:'Estofado de vegetales de raíz con hierbas aromáticas',merienda:'Cacao puro con leche vegetal caliente',cena:'Ensalada grande + proteína a elección + pan de semillas'},
+  ],
+  3:[
+    {dia:'Lunes',desayuno:'Smoothie bowl de açaí con frutas y granola artesanal',almuerzo:'Tacos de lechuga con carne magra picada, guacamole y salsa',merienda:'Kéfir de agua kombucha',cena:'Bowl de lentejas con verduras asadas y yogur natural'},
+    {dia:'Martes',desayuno:'Porridge multicereales con semillas, nueces y canela',almuerzo:'Pasta de lentejas con salsa de tomate casera y albahaca',merienda:'Fruta de temporada + infusión de hierbas',cena:'Caldo reconfortante con fideos de arroz y vegetales'},
+    {dia:'Miércoles',desayuno:'Pan de semillas con aguacate, huevo duro y brotes',almuerzo:'Ensalada nicoise: atún, huevo, judías verdes, aceitunas',merienda:'Mix de semillas activadas',cena:'Sopa de calabaza y jengibre con semillas de calabaza'},
+    {dia:'Jueves',desayuno:'Batido verde: pepino, manzana verde, apio, limón, menta',almuerzo:'Quinoa con vegetales asados y tahini de sésamo negro',merienda:'Banana con cacao en polvo puro',cena:'Pescado a la plancha con ensalada de algas y limón'},
+    {dia:'Viernes',desayuno:'Tostadas con ricotta, higos y miel de abeja',almuerzo:'Burrito de arroz integral, frijoles negros y pico de gallo',merienda:'Palitos de pepino y apio con guacamole',cena:'Cazuela de pollo con verduras y hierbas mediterráneas'},
+    {dia:'Sábado',desayuno:'Panqueques de trigo sarraceno con arándanos y maple',almuerzo:'Gran ensalada de temporada con proteína y granos',merienda:'Cacao caliente con leche de almendras',cena:'Pizza integral con vegetales, rúcula y aceite de oliva'},
+    {dia:'Domingo',desayuno:'Desayuno completo: huevos, vegetales, pan integral, fruta',almuerzo:'Parrilla de vegetales y proteína magra con chimichurri',merienda:'Fruta fresca de estación',cena:'Sopa reconfortante de tu elección + pan integral'},
+  ],
+  4:[
+    {dia:'Lunes',desayuno:'Tu desayuno favorito descubierto en el reto',almuerzo:'Tu almuerzo anti-inflamatorio preferido del mes',merienda:'Snack que notaste que te sienta bien',cena:'Cena liviana y consciente antes de las 20 h'},
+    {dia:'Martes',desayuno:'Smoothie personalizado con tus ingredientes favoritos',almuerzo:'Bowl armado por vos con todos los grupos antiinflamatorios',merienda:'Fruta fresca + nueces',cena:'Caldo o sopa reconfortante + proteína ligera'},
+    {dia:'Miércoles',desayuno:'Porridge o tostadas — lo que te pida el cuerpo',almuerzo:'Plato base que vas a mantener después del reto',merienda:'Tu snack antiinflamatorio preferido',cena:'Cena simple: vegetales + proteína + grasa buena'},
+    {dia:'Jueves',desayuno:'Desayuno que ya se siente hábito natural',almuerzo:'Comida que elegirías aunque no estuvieras en el reto',merienda:'Lo que te nutra y satisfaga genuinamente',cena:'Cena que celebra lo aprendido este mes'},
+    {dia:'Viernes',desayuno:'Desayuno festivo: lo que más disfrutaste en el mes',almuerzo:'Tu plato estrella antiinflamatorio',merienda:'Celebración consciente: lo que quieras, con presencia',cena:'Cena de agradecimiento a tu cuerpo'},
+    {dia:'Sábado',desayuno:'Brunch especial con todo lo aprendido',almuerzo:'Compartir tu menú con alguien que querés',merienda:'Postre antiinflamatorio: cacao, frutos rojos, nueces',cena:'Cena ligera y agradecida'},
+    {dia:'Domingo',desayuno:'Último desayuno del reto — hacelo especial',almuerzo:'Tu plato preferido descubierto en estos 30 días',merienda:'Smoothie de cierre del reto',cena:'Cena de cierre: sencilla, nutritiva, consciente, celebratoria'},
+  ]
+};
+
+const ALIMENTOS = {
+  si:[
+    {icon:'🥦',name:'Crucíferas',why:'Brócoli, coliflor, repollo, kale. Ricas en sulforafano, potente antiinflamatorio.', badge:'priorizar'},
+    {icon:'🫐',name:'Frutos del bosque',why:'Arándanos, frutillas, frambuesas. Altos en antioxidantes y flavonoides.',badge:'priorizar'},
+    {icon:'🐟',name:'Pescado azul',why:'Salmón, sardinas, caballa. Omega 3 EPA y DHA reducen inflamación sistémica.',badge:'priorizar'},
+    {icon:'🫒',name:'Aceite de oliva',why:'Extra virgen en frío. Oleocantal con efecto similar al ibuprofeno.',badge:'priorizar'},
+    {icon:'🌿',name:'Cúrcuma',why:'Curcumina es uno de los antiinflamatorios naturales más estudiados.',badge:'priorizar'},
+    {icon:'🧄',name:'Jengibre',why:'Gingeroles bloquean la producción de sustancias inflamatorias.',badge:'priorizar'},
+    {icon:'🥑',name:'Palta / Aguacate',why:'Grasas monoinsaturadas y polifenoles con efecto antiinflamatorio.',badge:'priorizar'},
+    {icon:'🌰',name:'Nueces y semillas',why:'Omega 3, vitamina E y zinc. Snack antiinflamatorio ideal.',badge:'priorizar'},
+    {icon:'🫘',name:'Legumbres',why:'Lentejas, garbanzos, porotos. Fibra, proteína vegetal y bajo índice glucémico.',badge:'priorizar'},
+    {icon:'🍵',name:'Té verde',why:'EGCG es un potente antioxidante que modula la respuesta inflamatoria.',badge:'priorizar'},
+    {icon:'🥚',name:'Huevos',why:'Proteína completa con colina y luteína. Sin miedo a las yemas.',badge:'priorizar'},
+    {icon:'🍠',name:'Batata / Boniato',why:'Beta-caroteno, fibra y carbohidratos de absorción lenta.',badge:'priorizar'},
+  ],
+  reduce:[
+    {icon:'🍞',name:'Harinas refinadas',why:'Pan blanco, pasta blanca, galletitas. Elevan glucosa rápido y promueven inflamación.',badge:'reducir'},
+    {icon:'🍬',name:'Azúcar agregada',why:'Principal promotor de inflamación crónica. Revisá etiquetas: sacarosa, fructosa, jarabe.',badge:'reducir'},
+    {icon:'🌽',name:'Aceites vegetales refinados',why:'Girasol, maíz, soja. Alto en omega 6 que desbalancea la ratio omega 6/3.',badge:'reducir'},
+    {icon:'🥛',name:'Lácteos en exceso',why:'No son malos, pero en exceso pueden aumentar inflamación en algunas personas.',badge:'reducir'},
+    {icon:'🍺',name:'Alcohol',why:'Altera la microbiota, aumenta permeabilidad intestinal y promueve inflamación.',badge:'reducir'},
+    {icon:'🧂',name:'Sal en exceso',why:'Promueve retención de líquidos e inflamación. Reemplazá con especias y hierbas.',badge:'reducir'},
+    {icon:'🥩',name:'Carnes rojas en exceso',why:'Con moderación está bien. El exceso eleva ácido araquidónico, precursor inflamatorio.',badge:'reducir'},
+    {icon:'☕',name:'Cafeína en exceso',why:'Más de 3 cafés por día puede elevar el cortisol y promover inflamación leve.',badge:'reducir'},
+  ],
+  no:[
+    {icon:'🍟',name:'Ultraprocesados',why:'Combinaciones de azúcar + grasa + sal diseñadas para no saciarte. Principales inflamatorios.',badge:'evitar'},
+    {icon:'🥤',name:'Bebidas azucaradas',why:'Gaseosas, jugos de caja, energizantes. Fructosa directa al hígado en cantidad.',badge:'evitar'},
+    {icon:'🍖',name:'Carnes procesadas',why:'Panceta, salchichas, jamón envasado. Conservantes nitratos y alto contenido proinflamatorio.',badge:'evitar'},
+    {icon:'🍩',name:'Azúcares ocultos',why:'Salsas, aderezos, panes industriales. Leé siempre la lista de ingredientes.',badge:'evitar'},
+    {icon:'🧁',name:'Grasas trans',why:'Margarinas, productos de panadería industrial. Las peores grasas para inflamación.',badge:'evitar'},
+    {icon:'🍕',name:'Fast food frecuente',why:'Combinación de todo lo anterior. Una vez esporádico: ok. Frecuente: inflamatorio.',badge:'evitar'},
+  ]
+};
+
+const RECETAS = [
+  {id:1,emoji:'🥗',name:'Bowl antiinflamatorio de quinoa',sem:'Semana 1',tiempo:'20 min',porciones:'2',tags:['almuerzo','sin gluten','fácil'],ings:['1 taza de quinoa cocida','1 palta en cubos','150g de pepino en rodajas','1 puñado de espinaca baby','Aceite de oliva extra virgen','Jugo de limón','Sal marina y pimienta negra','Semillas de sésamo negro'],steps:['Cocinás la quinoa según las instrucciones del paquete y la dejás enfriar 10 minutos.','En un bowl grande mezclás la quinoa con la espinaca baby.','Agregás la palta y el pepino, distribuyendo bien.','Condimentás con aceite de oliva, limón, sal y pimienta.','Terminás con semillas de sésamo negro por encima.']},
+  {id:2,emoji:'🐟',name:'Salmón al limón con espárragos',sem:'Semana 1',tiempo:'25 min',porciones:'2',tags:['cena','omega 3','proteína'],ings:['2 filetes de salmón (200g c/u)','1 atado de espárragos','2 dientes de ajo picados','Jugo de 1 limón','Aceite de oliva','Romero fresco','Sal y pimienta'],steps:['Precalentás el horno a 200°C.','Colocás los filetes en una bandeja con papel aluminio.','Mezclás aceite, ajo, limón y romero y lo distribuís sobre el salmón.','Agregás los espárragos alrededor.','Horneás 18-20 minutos hasta que el salmón esté opaco y los espárragos tiernos.']},
+  {id:3,emoji:'🍵',name:'Sopa dorada de lentejas y cúrcuma',sem:'Semana 2',tiempo:'35 min',porciones:'4',tags:['cena','vegano','reconfortante'],ings:['1 taza de lentejas rojas','1 cebolla picada','3 dientes de ajo','1 zanahoria','1 cdita de cúrcuma','1 cdita de comino','1 lata de tomates triturados','Caldo de verduras','Aceite de oliva','Limón y cilantro para servir'],steps:['Sofreís cebolla y ajo en aceite hasta que estén dorados.','Agregás zanahoria, cúrcuma y comino, cocinás 2 minutos más.','Sumás las lentejas, el tomate y el caldo. Llevás a hervor.','Bajás el fuego y cocinás 20 minutos tapado hasta que las lentejas estén tiernas.','Servís con jugo de limón y cilantro fresco.']},
+  {id:4,emoji:'🥑',name:'Tostadas de palta con huevo pochado',sem:'Semana 1',tiempo:'12 min',porciones:'1',tags:['desayuno','proteína','fácil'],ings:['2 rebanadas de pan integral o masa madre','1 palta madura','2 huevos','Jugo de limón','Sal en escamas','Pimienta negra','Opcional: hojuelas de chile'],steps:['Tostás el pan hasta que esté bien crocante.','Pisás la palta con limón, sal y pimienta y la distribuís sobre las tostadas.','Para los huevos: hervís agua con un chorrito de vinagre, creás un remolino y soltás el huevo en el centro.','Cocinás 3 minutos para una yema cremosa.','Colocás los huevos sobre las tostadas y terminás con sal en escamas.']},
+  {id:5,emoji:'🫐',name:'Smoothie antiinflamatorio de berries',sem:'Semana 2',tiempo:'5 min',porciones:'1',tags:['desayuno','antioxidantes','sin cocción'],ings:['1 taza de arándanos congelados','1/2 banana','1 taza de leche vegetal','1 cdita de cúrcuma','1 cdita de jengibre rallado','1 cda de semillas de chía','Miel a gusto'],steps:['Colocás todos los ingredientes en la licuadora.','Procesás 1 minuto hasta obtener una textura cremosa y homogénea.','Si quedó muy espeso, agregás un poco más de leche vegetal.','Servís inmediatamente y consumís en los primeros 15 minutos para aprovechar los antioxidantes.']},
+  {id:6,emoji:'🍲',name:'Curry de garbanzos con leche de coco',sem:'Semana 2',tiempo:'30 min',porciones:'4',tags:['almuerzo','vegano','sin gluten'],ings:['2 latas de garbanzos cocidos','1 lata de leche de coco','1 lata de tomates triturados','1 cebolla','3 dientes de ajo','1 cda de curry en polvo','1 cdita de cúrcuma','1 cdita de jengibre en polvo','Aceite de coco o oliva','Cilantro y arroz integral para servir'],steps:['Sofreís cebolla y ajo en aceite hasta dorar.','Agregás las especias y cocinás 1 minuto para activar los aromas.','Sumás los tomates y dejás reducir 5 minutos.','Incorporás los garbanzos y la leche de coco.','Cocinás a fuego medio 15 minutos y servís sobre arroz integral con cilantro.']},
+];
+
+const SAMPLE_USERS = [
+  {name:'Ana Sofía Martínez',email:'ana@gmail.com',fecha:'01/06/2025',prog:7,estado:'active'},
+  {name:'Lucía Fernández',email:'lucia@hotmail.com',fecha:'01/06/2025',prog:5,estado:'active'},
+  {name:'Valentina Ríos',email:'vale@gmail.com',fecha:'02/06/2025',prog:3,estado:'active'},
+  {name:'Carolina López',email:'caro@yahoo.com',fecha:'03/06/2025',prog:0,estado:'pending'},
+  {name:'Martina Suárez',email:'marti@gmail.com',fecha:'03/06/2025',prog:2,estado:'active'},
+];
+
+// ── ESTADO ─────────────────────────────────────────────
+let currentUser = null;
+let completedDays = new Set();
+let currentDayView = 1;
+
+// ── AUTH ───────────────────────────────────────────────
+function switchLoginTab(tab, btn){
+  document.getElementById('login-form').classList.toggle('hidden', tab!=='login');
+  document.getElementById('register-form').classList.toggle('hidden', tab!=='register');
+  document.querySelectorAll('.login-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function doLogin(){
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const u = USERS[email];
+  if(u && u.pass === pass){ loginSuccess(email, u); }
+  else { showToast('Email o contraseña incorrectos'); }
+}
+
+function doAdminLogin(){
+  loginSuccess('belen@nutricion.com', USERS['belen@nutricion.com']);
+}
+
+function doRegister(){
+  showToast('¡Cuenta creada! Redirigiendo...');
+  setTimeout(()=>loginSuccess('hola@belen.com', USERS['hola@belen.com']),1000);
+}
+
+function loginSuccess(email, u){
+  currentUser = { email, ...u };
+  document.getElementById('screen-login').classList.add('hidden');
+  document.getElementById('screen-app').classList.remove('hidden');
+  const initials = u.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('sb-avatar').textContent = initials;
+  document.getElementById('sb-uname').textContent = u.name.split(' ')[0] + ' ' + (u.name.split(' ')[1]||'');
+  document.getElementById('sb-urole').textContent = u.role==='admin'?'Administradora':'Participante';
+  document.getElementById('dash-greeting-name').textContent = `¡Hola, ${u.name.split(' ')[0]}! 🌿`;
+  if(u.role==='admin'){
+    document.querySelectorAll('.admin-only').forEach(el=>el.classList.remove('hidden'));
+  }
+  buildTracker();
+  buildDays();
+  buildMenus();
+  buildAlimentos();
+  buildRecetas();
+  buildUsersTable();
+}
+
+function doLogout(){
+  currentUser=null; completedDays=new Set();
+  document.getElementById('screen-app').classList.add('hidden');
+  document.getElementById('screen-login').classList.remove('hidden');
+  document.getElementById('login-email').value='';
+  document.getElementById('login-pass').value='';
+}
+
+// ── NAVEGACIÓN ────────────────────────────────────────
+function goPage(page, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  btn.classList.add('active');
+  const titles={dashboard:'Dashboard',guia:'Guía día a día',menus:'Menús semanales',alimentos:'Alimentos',recetas:'Recetas',admin:'Panel admin'};
+  document.getElementById('topbar-title').textContent = titles[page]||page;
+}
+
+// ── TRACKER ──────────────────────────────────────────
+function buildTracker(){
+  const container = document.getElementById('tracker-main');
+  container.innerHTML='';
+  for(let i=1;i<=30;i++){
+    const d=document.createElement('div');
+    d.className='t-dot'+(i===1?' today':'');
+    d.textContent=completedDays.has(i)?'✓':i;
+    if(completedDays.has(i)) d.classList.add('done');
+    d.onclick=()=>toggleDay(i);
+    container.appendChild(d);
+  }
+  updateMetrics();
+}
+
+function toggleDay(n){
+  if(completedDays.has(n)) completedDays.delete(n);
+  else completedDays.add(n);
+  buildTracker();
+  const s = document.getElementById('tracker-status');
+  s.textContent = completedDays.size===30?'🎉 ¡30 días completados! Sos otra versión de vos.':completedDays.size===0?'Tocá un día para marcarlo ✓':`${completedDays.size} de 30 días completados`;
+}
+
+function updateMetrics(){
+  const n = completedDays.size;
+  document.getElementById('m-completados').textContent=n;
+  document.getElementById('m-progress').style.width=Math.round((n/30)*100)+'%';
+}
+
+// ── GUÍA DÍAS ────────────────────────────────────────
+function buildDays(){
+  const sel = document.getElementById('day-selector');
+  const panels = document.getElementById('day-panels');
+  sel.innerHTML=''; panels.innerHTML='';
+  DIAS.forEach(d=>{
+    const btn=document.createElement('button');
+    btn.className='day-btn'+(d.num===1?' active':'')+(completedDays.has(d.num)?' done':'');
+    btn.textContent=d.num;
+    btn.onclick=()=>selectDay(d.num);
+    sel.appendChild(btn);
+
+    const panel=document.createElement('div');
+    panel.className='day-content'+(d.num===1?' active':'');
+    panel.id='day-'+d.num;
+    panel.innerHTML=`
+      <div class="day-header">
+        <div>
+          <span class="week-pill week-${d.sem}">Semana ${d.sem}</span>
+          <div class="day-title">Día ${d.num} · ${d.title}</div>
+          <div class="day-meta day-mantra">${d.mantra}</div>
+        </div>
+        <button class="mark-btn${completedDays.has(d.num)?' done':''}" id="markbtn-${d.num}" onclick="markDay(${d.num})">
+          ${completedDays.has(d.num)?'✓ Completado':'Marcar como hecho'}
+        </button>
+      </div>
+      <div class="content-block">
+        <div class="content-block-title"><span>🎯</span> Enfoque del día</div>
+        <p style="font-size:14px;color:var(--txm);line-height:1.8">${d.enfoque}</p>
+      </div>
+      <div class="content-block">
+        <div class="content-block-title"><span>✅</span> Hábitos del día</div>
+        ${d.habitos.map(h=>`
+          <div class="habit-item">
+            <div class="habit-check" onclick="this.classList.toggle('checked')"></div>
+            <div><div class="habit-text">${h.t}</div><div class="habit-note">${h.n}</div></div>
+          </div>`).join('')}
+      </div>
+      <div class="content-block">
+        <div class="content-block-title"><span>📝</span> Reflexión del día</div>
+        <p style="font-size:13px;color:var(--txc);margin-bottom:8px;font-style:italic">${d.reflex}</p>
+        <textarea class="reflex-area" placeholder="Escribí tu reflexión acá..."></textarea>
+      </div>`;
+    panels.appendChild(panel);
+  });
+}
+
+function selectDay(n){
+  currentDayView=n;
+  document.querySelectorAll('.day-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===n-1);
+  });
+  document.querySelectorAll('.day-content').forEach(p=>p.classList.remove('active'));
+  document.getElementById('day-'+n).classList.add('active');
+}
+
+function markDay(n){
+  if(completedDays.has(n)) completedDays.delete(n);
+  else completedDays.add(n);
+  buildTracker();
+  buildDays();
+  selectDay(n);
+  showToast(completedDays.has(n)?`Día ${n} marcado ✓`:`Día ${n} desmarcado`);
+}
+
+// ── MENÚS ────────────────────────────────────────────
+function buildMenus(){
+  const container = document.getElementById('menu-panels');
+  container.innerHTML='';
+  [1,2,3,4].forEach(sem=>{
+    const panel=document.createElement('div');
+    panel.className='menu-panel'+(sem===1?' active':'');
+    panel.id='menu-sem-'+sem;
+    panel.innerHTML=MENUS[sem].map(d=>`
+      <div class="menu-day-card">
+        <div class="menu-day-title">${d.dia} <span>Semana ${sem}</span></div>
+        <div class="menu-comidas">
+          <div class="comida-item"><div class="comida-label">☀️ Desayuno</div><div class="comida-text">${d.desayuno}</div></div>
+          <div class="comida-item"><div class="comida-label">🌿 Almuerzo</div><div class="comida-text">${d.almuerzo}</div></div>
+          <div class="comida-item"><div class="comida-label">🍎 Merienda</div><div class="comida-text">${d.merienda}</div></div>
+          <div class="comida-item"><div class="comida-label">🌙 Cena</div><div class="comida-text">${d.cena}</div></div>
+        </div>
+      </div>`).join('');
+    container.appendChild(panel);
+  });
+}
+
+function switchMenuSem(sem,btn){
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.msem-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('menu-sem-'+sem).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── ALIMENTOS ────────────────────────────────────────
+function buildAlimentos(){
+  ['si','reduce','no'].forEach(cat=>{
+    const items = ALIMENTOS[cat];
+    document.getElementById('al-'+cat).innerHTML=`<div class="food-grid">${items.map(f=>`
+      <div class="food-card">
+        <div class="food-icon">${f.icon}</div>
+        <div>
+          <div class="food-name">${f.name}</div>
+          <div class="food-why">${f.why}</div>
+          <span class="food-badge badge-${f.badge==='priorizar'?'si':f.badge==='reducir'?'reduce':'no'}">${f.badge}</span>
+        </div>
+      </div>`).join('')}</div>`;
+  });
+}
+
+function switchAlTab(cat,btn){
+  document.querySelectorAll('.al-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.al-tab').forEach(b=>{b.classList.remove('active-si','active-no','active-reduce')});
+  document.getElementById('al-'+cat).classList.add('active');
+  btn.classList.add(`active-${cat==='si'?'si':cat==='reduce'?'reduce':'no'}`);
+}
+
+// ── RECETAS ──────────────────────────────────────────
+function buildRecetas(){
+  document.getElementById('receta-grid').innerHTML=RECETAS.map(r=>`
+    <div class="receta-card" onclick="openReceta(${r.id})">
+      <div class="receta-thumb">${r.emoji}<span class="receta-semana-tag">${r.sem}</span></div>
+      <div class="receta-body">
+        <div class="receta-name">${r.name}</div>
+        <div class="receta-meta"><span>⏱ ${r.tiempo}</span><span>👥 ${r.porciones} porciones</span></div>
+        <div class="receta-tags">${r.tags.map(t=>`<span class="receta-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+function openReceta(id){
+  const r = RECETAS.find(x=>x.id===id);
+  if(!r) return;
+  document.getElementById('modal-emoji').textContent=r.emoji;
+  document.getElementById('modal-tag').textContent=r.sem+' · '+r.tags.join(', ');
+  document.getElementById('modal-title').textContent=r.name;
+  document.getElementById('modal-meta').innerHTML=`<span>⏱ ${r.tiempo}</span><span>👥 ${r.porciones} porciones</span>`;
+  document.getElementById('modal-ings').innerHTML=r.ings.map(i=>`<li>${i}</li>`).join('');
+  document.getElementById('modal-steps').innerHTML=r.steps.map((s,i)=>`<div class="step-item"><div class="step-num">${i+1}</div><div>${s}</div></div>`).join('');
+  document.getElementById('receta-modal').classList.add('open');
+}
+function closeRecetaModal(e){if(e.target===document.getElementById('receta-modal'))document.getElementById('receta-modal').classList.remove('open')}
+function closeRecetaModalDirect(){document.getElementById('receta-modal').classList.remove('open')}
+
+// ── ADMIN ────────────────────────────────────────────
+function switchAdmTab(tab,btn){
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.adm-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('adm-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function buildUsersTable(){
+  document.getElementById('users-table-body').innerHTML=SAMPLE_USERS.map(u=>`
+    <tr>
+      <td style="font-weight:500;color:var(--tx)">${u.name}</td>
+      <td>${u.email}</td>
+      <td>${u.fecha}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="flex:1;height:4px;background:var(--croo);border-radius:2px;min-width:60px">
+            <div style="width:${Math.round((u.prog/30)*100)}%;height:100%;background:var(--v);border-radius:2px"></div>
+          </div>
+          <span style="font-size:11px;color:var(--txc)">${u.prog}/30</span>
+        </div>
+      </td>
+      <td><span class="u-badge ${u.estado==='active'?'u-active':'u-pending'}">${u.estado==='active'?'Activa':'Pendiente'}</span></td>
+    </tr>`).join('');
+}
+
+// ── TOAST ────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
